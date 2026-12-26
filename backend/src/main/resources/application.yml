@@ -2,10 +2,10 @@ spring:
   application:
     name: gift-platform
   datasource:
-    url: jdbc:h2:file:./data/giftplatform;AUTO_SERVER=TRUE
-    username: sa
-    password:
-    driver-class-name: org.h2.Driver
+    # 本機預設 H2 檔案資料庫；正式環境用環境變數指向 PostgreSQL（Render/Neon）
+    url: ${DB_URL:jdbc:h2:file:./data/giftplatform;AUTO_SERVER=TRUE}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
   jpa:
     hibernate:
       ddl-auto: update
