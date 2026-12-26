@@ -24,7 +24,8 @@ export async function api(path, options = {}) {
   const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) }
   const token = getToken()
   if (token) headers.Authorization = `Bearer ${token}`
-  const res = await fetch(path, { ...options, headers })
+  const base = import.meta.env.VITE_API_BASE || ''
+  const res = await fetch(base + path, { ...options, headers })
   if (res.status === 204) return null
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {

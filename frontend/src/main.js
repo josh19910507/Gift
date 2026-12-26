@@ -1,5 +1,5 @@
 import { createApp } from 'vue'
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import BrowseView from './views/BrowseView.vue'
 import MyWishlistView from './views/MyWishlistView.vue'
@@ -9,7 +9,7 @@ import { getToken } from './api/client.js'
 import './style.css'
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHashHistory(),
   routes: [
     { path: '/', component: BrowseView },
     { path: '/my-wishlist', component: MyWishlistView, meta: { auth: true } },

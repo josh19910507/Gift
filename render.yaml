@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: gift-platform-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://josh19910507.github.io
