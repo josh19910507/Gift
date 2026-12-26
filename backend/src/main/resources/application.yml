@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: gift-platform
+  datasource:
+    url: jdbc:h2:file:./data/giftplatform;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+server:
+  port: 8080
+app:
+  jwt:
+    # 正式上線請改用環境變數 JWT_SECRET 設定至少 32 字元的隨機字串
+    secret: ${JWT_SECRET:dev-only-secret-change-me-please-32chars}
+    expiration-ms: 604800000
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
