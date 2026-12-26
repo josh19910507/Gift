@@ -27,6 +27,7 @@ function logout() {
       <RouterLink to="/">瀏覽心願</RouterLink>
       <RouterLink v-if="isLoggedIn" to="/my-wishlist">我的心願</RouterLink>
       <RouterLink v-if="isLoggedIn" to="/my-gifts">我的禮物</RouterLink>
+      <RouterLink v-if="isLoggedIn" to="/my-events">我的邀請</RouterLink>
       <span v-if="isLoggedIn" class="user-name">{{ user.displayName }}</span>
       <button v-if="isLoggedIn" class="btn ghost" @click="logout">登出</button>
       <RouterLink v-else to="/login" class="btn">登入 / 註冊</RouterLink>

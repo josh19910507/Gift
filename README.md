@@ -46,6 +46,12 @@ npm run dev
 | GET | /api/gifts/sent | 我送出的 | 是 |
 | GET | /api/gifts/received | 我收到的 | 是 |
 | POST | /api/gifts/{giftId}/received | 確認收到 | 是 |
+| POST | /api/events | 建立新家邀請（產生分享代碼） | 是 |
+| GET | /api/events/mine | 我的邀請（含回覆統計） | 是 |
+| GET | /api/events/{id}/rsvps | 某活動的回覆名單 | 是 |
+| DELETE | /api/events/{id} | 刪除邀請 | 是 |
+| GET | /api/events/public/{code} | 公開邀請頁（含主辦人心願） | 否 |
+| POST | /api/events/public/{code}/rsvp | 客人回覆參加（免登入） | 否 |
 
 ## 上線前注意
 
